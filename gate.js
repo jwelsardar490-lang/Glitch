@@ -1,0 +1,9 @@
+(function(){
+const base=new URL('.',document.currentScript.src);
+const stateKey='ra_cracked_access_v1';
+const style=document.createElement('style');style.textContent=`#ra-access{position:fixed;z-index:1000002;top:50%;left:50%;transform:translate(-50%,-50%);width:min(280px,calc(100vw - 28px));box-sizing:border-box;padding:20px;border:1px solid #ff4141;border-radius:16px;background:#10151eee;color:#fff;font:14px system-ui;text-align:center;box-shadow:0 0 24px #ff303044}#ra-access img{width:90px;height:90px;object-fit:contain;border-radius:50%}#ra-access input,#ra-access button{box-sizing:border-box;width:100%;padding:11px;margin-top:10px;border-radius:7px;font:inherit}#ra-access input{background:#080c12;color:white;border:1px solid #424b5a}#ra-access button{background:#9e2027;color:white;border:0;cursor:pointer}#ra-access p{font-size:12px;color:#ff7777;min-height:18px}`;document.head.appendChild(style);
+function launch(){const s=document.createElement('script');s.src=new URL('script.js',base).href;s.onload=()=>{const b=document.getElementById('sniper-circle-btn');if(b)b.click()};document.body.appendChild(s)}
+if(localStorage.getItem(stateKey)==='verified'){launch();return}
+const panel=document.createElement('section');panel.id='ra-access';panel.innerHTML=`<img alt="RA CRACKED" src="${new URL('logo.png',base).href}"><h3>RA CRACKED</h3><form><input aria-label="Access key" placeholder="ENTER ACCESS KEY" required autocomplete="off"><button type="submit">VERIFY &amp; OPEN</button></form><p aria-live="polite"></p>`;document.body.appendChild(panel);
+panel.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(panel.querySelector('input').value.trim()==='RA-10E787-6B6E77'){localStorage.setItem(stateKey,'verified');panel.remove();launch()}else panel.querySelector('p').textContent='Invalid access key';});
+})();
